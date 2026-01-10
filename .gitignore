@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# IDE/Editor
+.serena/
+.idea/
+.vscode/
+
+# Output files
+*.wav
+output_*.wav
+
+# Large model files (download from HuggingFace)
+onnx_models/onnx/*.onnx
