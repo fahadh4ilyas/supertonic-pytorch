@@ -158,3 +158,25 @@ This project follows the [OpenRAIL license](https://huggingface.co/Supertone/sup
 ## Disclaimer
 
 This is an unofficial implementation created for research and educational purposes. For official support and commercial use, please contact [Supertone](https://supertone.ai/).
+
+---
+
+## Built with Claude Code
+
+This entire project was built using [Claude Code](https://claude.ai/code), Anthropic's agentic coding tool.
+
+| Metric | Value |
+|--------|-------|
+| Model | Claude Opus 4.5 (`claude-opus-4-5-20251101`) |
+| Development Time | ~7.5 hours |
+| Estimated Tokens | ~800K input, ~150K output |
+| Estimated Cost | ~$23 USD |
+
+The process included:
+- Analyzing ONNX model graphs to understand architecture
+- Reconstructing PyTorch modules from ONNX weights
+- Debugging RoPE attention, CrossAttention, and ConvNeXt blocks
+- Validating output matching between ONNX and PyTorch
+- Writing documentation and pushing to GitHub
+
+All code was generated and debugged interactively through Claude Code.
