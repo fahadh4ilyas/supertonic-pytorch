@@ -133,11 +133,47 @@ supertonic-pytorch/
 │       ├── vector_estimator.onnx
 │       ├── vocoder.onnx
 │       └── tts.json
+├── training/                     # Training code
+│   ├── config.py                # Training configurations
+│   ├── dataset.py               # Data loading
+│   ├── latent_encoder.py        # VAE encoder for audio→latent
+│   ├── speaker_encoder.py       # Style/speaker embeddings
+│   ├── losses.py                # Loss functions
+│   ├── train_encoder.py         # Phase 1: Latent encoder
+│   ├── train_duration.py        # Phase 2: Duration predictor
+│   └── train_flow.py            # Phase 3: Flow matching
 ├── supertonic_v2_pytorch.py     # PyTorch implementation
 ├── compare_stages.py            # ONNX vs PyTorch comparison
 ├── generate_pytorch_audio.py    # Audio generation script
 └── README.md
 ```
+
+## Training
+
+Training is done in 3 phases. See [training/README.md](training/README.md) for details.
+
+### Phase 1: Latent Encoder
+Train a VAE encoder to convert audio waveforms to the 144-dim latent space.
+
+```bash
+python -m training.train_encoder --data_dir /path/to/data --batch_size 8
+```
+
+### Phase 2: Duration Predictor
+```bash
+python -m training.train_duration --data_dir /path/to/data --batch_size 32
+```
+
+### Phase 3: Flow Matching (Text Encoder + Vector Estimator)
+```bash
+python -m training.train_flow \
+    --data_dir /path/to/data \
+    --encoder_checkpoint checkpoints/encoder/encoder_final.pt
+```
+
+### Data Format
+Prepare data as `metadata.json` with audio paths, text, language, and speaker IDs.
+See [training/README.md](training/README.md) for the full format.
 
 ## Validation
 
